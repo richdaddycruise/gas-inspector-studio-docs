@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GAS Inspector &amp; Tag Audit Studio — Documentation Portal</title>
+  <style>
+    :root { --bg:#0b1220; --panel:#131c31; --border:#263450; --text:#e2e8f0; --muted:#94a3b8; --accent:#38bdf8; --green:#34d399; --amber:#fbbf24; --red:#f87171; }
+    html, body { height: auto; margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.6; }
+    .layout { max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: 250px 1fr; gap: 24px; padding: 24px; }
+    nav { position: sticky; top: 20px; align-self: start; background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
+    nav h2 { margin: 0 0 12px; font-size: 14px; text-transform: uppercase; letter-spacing: .06em; color: var(--accent); }
+    nav a { display: block; color: var(--muted); text-decoration: none; padding: 6px 8px; border-radius: 6px; font-size: 14px; }
+    nav a:hover { background: #1e293b; color: var(--text); }
+    main { min-width: 0; }
+    header.hero { background: linear-gradient(135deg, #10203a, #14324a); border: 1px solid var(--border); border-radius: 12px; padding: 28px; margin-bottom: 24px; }
+    header.hero h1 { margin: 0 0 8px; color: #fff; font-size: 28px; }
+    header.hero p { margin: 0; color: #cbd5e1; }
+    .pill { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; margin-right: 6px; margin-top: 10px; background: #1e293b; border: 1px solid var(--border); color: var(--accent); }
+    section { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 22px; margin-bottom: 20px; }
+    section h2 { margin-top: 0; color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+    code, pre { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+    pre { background: #070d19; border: 1px solid var(--border); border-radius: 8px; padding: 14px; overflow-x: auto; font-size: 13px; color: #e2e8f0; }
+    .search-bar { width: 100%; box-sizing: border-box; background: #070d19; border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px; color: #fff; font-size: 14px; margin-bottom: 14px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { border-bottom: 1px solid var(--border); padding: 10px 8px; text-align: left; vertical-align: top; }
+    th { color: var(--muted); text-transform: uppercase; font-size: 11px; }
+    .sev { padding: 2px 7px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+    .Error { background: #7f1d1d; color: #fecaca; }
+    .Warning { background: #78350f; color: #fde68a; }
+    .Info { background: #0c4a6e; color: #bae6fd; }
+    .fix { background: #064e3b; color: #6ee7b7; padding: 2px 6px; border-radius: 4px; font-size: 11px; font-weight: 600; }
+    @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } nav { position: static; } }
+  </style>
+</head>
+<body>
+<div class="layout">
+  <nav>
+    <h2>GAS Studio Docs</h2>
+    <a href="#quickstart" data-nav>Quick Start</a>
+    <a href="#rules" data-nav>20 Static Audit Rules</a>
+    <a href="#autofixes" data-nav>4 Undoable Auto-Fixes</a>
+    <a href="#explorer" data-nav>Tag &amp; Cue Explorer</a>
+    <a href="#timeline" data-nav>Live PIE Timeline</a>
+    <a href="#cicd" data-nav>CI/CD Commandlet</a>
+    <a href="#ignore" data-nav>.gasinspectorignore</a>
+    <a href="#faq" data-nav>FAQ &amp; Support</a>
+  </nav>
+
+  <main>
+    <header class="hero">
+      <h1>GAS Inspector &amp; Tag Audit Studio</h1>
+      <p>Zero-intrusion, pure Editor-only Unreal Engine 5.4&ndash;5.9 plugin for Gameplay Ability System (GAS) static auditing, GameplayTag &amp; Cue dependency mapping, Live PIE Attribute Provenance Timelines, and headless CI/CD quality gates.</p>
+      <div>
+        <span class="pill">UE 5.4 &ndash; 5.9</span>
+        <span class="pill">100% Editor-Only (0 KB Runtime)</span>
+        <span class="pill">20 Static Rules</span>
+        <span class="pill">4 Undoable Auto-Fixes</span>
+        <span class="pill">SARIF 2.1.0 CI</span>
+      </div>
+    </header>
+
+    <section id="quickstart">
+      <h2>1. Quick Start (60 Seconds, Zero Runtime Changes)</h2>
+      <ol>
+        <li>Enable <strong>GameplayAbilities</strong> and <strong>GAS Inspector &amp; Tag Audit Studio</strong> in <code>Edit &rarr; Plugins</code> and restart the Editor.</li>
+        <li>Open the Studio from <code>Tools &rarr; GAS Inspector &amp; Tag Audit Studio</code>, the Level Editor Toolbar button (<strong>GAS Studio</strong>), or right-click any folder in Content Browser and choose <strong>Audit GAS Assets Here</strong>.</li>
+        <li>Click <strong>Run Static Audit</strong> to score your project (0&ndash;100), inspect all 20 rules, apply undoable Auto-Fixes, or explore GameplayTag producers &amp; consumers.</li>
+        <li>Start Play-In-Editor (PIE) and open <strong>Tab 3: Live PIE &amp; Attribute Timeline</strong> — every Actor with a <code>UAbilitySystemComponent</code> is discovered automatically with zero base-class changes.</li>
+      </ol>
+    </section>
+
+    <section id="rules">
+      <h2>2. Complete Reference: 20 Industrial GAS Static Audit Rules</h2>
+      <input id="ruleSearch" class="search-bar" type="search" placeholder="Filter rules by ID (e.g. GAS-008), category, or keyword (Cooldown, Stacking, Cue, CurveTable)...">
+      <table id="rulesTable">
+        <thead>
+          <tr><th>Rule ID</th><th>Severity</th><th>Category</th><th>Title &amp; What It Detects</th><th>Auto-Fix</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>GAS-001</code></td><td><span class="sev Error">Error</span></td><td>Tags</td><td><strong>Unregistered or Typo GameplayTag Reference</strong> — Detects unregistered FGameplayTag values inside GameplayAbilities, GameplayEffects, DataAssets, and DataTables.</td><td>No</td></tr>
+          <tr><td><code>GAS-002</code></td><td><span class="sev Info">Info</span></td><td>Tags</td><td><strong>Orphan / Unused GameplayTag Definition</strong> — Detects tags defined in DefaultGameplayTags.ini never referenced across /Game.</td><td>No</td></tr>
+          <tr><td><code>GAS-003</code></td><td><span class="sev Warning">Warning</span></td><td>GameplayCues</td><td><strong>Missing GameplayCue Handler for Cue Tag</strong> — Detects GameplayCue.* tags lacking a matching GameplayCueNotify_Static or GameplayCueNotify_Actor handler.</td><td>No</td></tr>
+          <tr><td><code>GAS-004</code></td><td><span class="sev Warning">Warning</span></td><td>GameplayAbilities</td><td><strong>GameplayAbility Instancing Policy Hazard</strong> — Flags deprecated NonInstanced abilities (UE 5.5+) and audits InstancedPerExecution GC pressure.</td><td>No</td></tr>
+          <tr><td><code>GAS-005</code></td><td><span class="sev Warning">Warning</span></td><td>GameplayAbilities</td><td><strong>GameplayAbility NetExecutionPolicy &amp; Replication Consistency</strong> — Flags ReplicateYes on InstancedPerExecution, ServerOnly with ClientOrServer security, or LocalOnly with ServerOnly security.</td><td>No</td></tr>
+          <tr><td><code>GAS-006</code></td><td><span class="sev Error">Error</span></td><td>GameplayAbilities</td><td><strong>GameplayAbility Cooldown or Cost GameplayEffect Misconfiguration</strong> — Ensures Cooldown GEs use HasDuration + GrantedTags and Cost GEs use Instant + Modifiers.</td><td>No</td></tr>
+          <tr><td><code>GAS-007</code></td><td><span class="sev Error">Error</span></td><td>GameplayAbilities</td><td><strong>GameplayAbility Tag Self-Conflict / Deadlock Hazard</strong> — Detects AssetTags colliding with CancelAbilitiesWithTag/ActivationBlockedTags, or overlapping Required &amp; Blocked tags.</td><td>No</td></tr>
+          <tr><td><code>GAS-008</code></td><td><span class="sev Error">Error</span></td><td>GameplayEffects</td><td><strong>GameplayEffect Duration, Period, or Stacking Misconfiguration</strong> — Detects Instant GEs with Period &gt; 0 or persistent GrantedTags, and Stacking GEs with StackLimitCount &le; 0.</td><td><span class="fix">Auto-Fix (2)</span></td></tr>
+          <tr><td><code>GAS-009</code></td><td><span class="sev Error">Error</span></td><td>GameplayEffects</td><td><strong>GameplayEffect Unbound or Invalid FGameplayAttribute</strong> — Detects Modifiers targeting unbound FGameplayAttributes or AttributeBased magnitudes missing a BackingAttribute.</td><td>No</td></tr>
+          <tr><td><code>GAS-010</code></td><td><span class="sev Error">Error</span></td><td>GameplayEffects</td><td><strong>GameplayEffect Broken FScalableFloat CurveTable Reference</strong> — Detects FScalableFloat / Curve handles with a RowName missing its CurveTable or referencing a nonexistent row.</td><td>No</td></tr>
+          <tr><td><code>GAS-011</code></td><td><span class="sev Error">Error</span></td><td>GameplayEffects</td><td><strong>GameplayEffect Null Execution or MMC Calculation Class</strong> — Detects null or abstract ExecutionCalculation and ModMagnitudeCalculation classes.</td><td>No</td></tr>
+          <tr><td><code>GAS-012</code></td><td><span class="sev Warning">Warning</span></td><td>Attributes</td><td><strong>AttributeSet Multiplayer Replication Audit</strong> — Inspects project UAttributeSet classes via reflection to verify CPF_Net and RepNotify on FGameplayAttributeData properties.</td><td>No</td></tr>
+          <tr><td><code>GAS-013</code></td><td><span class="sev Warning">Warning</span></td><td>GameplayCues</td><td><strong>Duplicate GameplayCueNotify Handlers for Same Cue Tag</strong> — Flags multiple GameplayCueNotify assets bound to the exact same GameplayCue.* tag.</td><td>No</td></tr>
+          <tr><td><code>GAS-014</code></td><td><span class="sev Warning">Warning</span></td><td>Performance</td><td><strong>Heavy Hard-Reference Memory Bloat on GAS Asset</strong> — Flags GameplayAbility, GameplayEffect, and GameplayCueNotify assets exceeding the configurable transitive hard-reference MB budget.</td><td>No</td></tr>
+          <tr><td><code>GAS-015</code></td><td><span class="sev Error">Error</span></td><td>GameplayAbilities</td><td><strong>GameplayAbility Blueprint Missing Reachable EndAbility</strong> — Inspects ActivateAbility Blueprint graphs for reachable EndAbility, EndAbilityLocally, or CancelAbility calls.</td><td>No</td></tr>
+          <tr><td><code>GAS-016</code></td><td><span class="sev Warning">Warning</span></td><td>GameplayAbilities</td><td><strong>GameplayAbility Missing CommitAbility Call</strong> — Flags abilities with Cost or Cooldown GEs configured that never call CommitAbility / CommitAbilityCost / CommitAbilityCooldown.</td><td>No</td></tr>
+          <tr><td><code>GAS-017</code></td><td><span class="sev Warning">Warning</span></td><td>GameplayCues</td><td><strong>GameplayCueNotify_Actor Missing bAutoDestroyOnRemove</strong> — Flags AGameplayCueNotify_Actor assets risking leaked cue actors on clients.</td><td><span class="fix">Auto-Fix</span></td></tr>
+          <tr><td><code>GAS-018</code></td><td><span class="sev Error">Error</span></td><td>Configuration</td><td><strong>AbilitySystemGlobals INI Config Integrity</strong> — Validates GameplayCueNotifyPaths, GlobalAttributeMetaDataTableName, GlobalAttributeSetDefaultsTableNames, and GlobalCurveTableName in DefaultGame.ini.</td><td>No</td></tr>
+          <tr><td><code>GAS-019</code></td><td><span class="sev Warning">Warning</span></td><td>GameplayEffects</td><td><strong>Empty or No-Op GameplayEffectComponent Attached</strong> — Detects null or unconfigured UE 5.3+ UGameplayEffectComponent subobjects attached to GameplayEffects.</td><td><span class="fix">Auto-Fix</span></td></tr>
+          <tr><td><code>GAS-020</code></td><td><span class="sev Info">Info</span></td><td>Tags</td><td><strong>GameplayTag Hierarchy Depth &amp; Naming Prefix Consistency</strong> — Audits project tags against configurable root naming prefixes and maximum dot-separated depth.</td><td>No</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="autofixes">
+      <h2>3. 4 Safe, Undoable Auto-Fixes</h2>
+      <p>Every Auto-Fix is wrapped in <code>FScopedTransaction</code>, invokes <code>Modify()</code> and <code>MarkPackageDirty()</code>, and checks Source Control checkout / read-only protection before touching any asset:</p>
+      <ul>
+        <li><strong>Clear Instant Effect Period (<code>GAS-008</code>)</strong>: Resets <code>Period</code> to <code>0.0</code> on Instant GameplayEffects.</li>
+        <li><strong>Set StackLimitCount to 1 (<code>GAS-008</code>)</strong>: Sets <code>StackLimitCount = 1</code> on Stacking GameplayEffects configured with <code>&lt;= 0</code>.</li>
+        <li><strong>Enable bAutoDestroyOnRemove (<code>GAS-017</code>)</strong>: Enables <code>bAutoDestroyOnRemove = true</code> on <code>AGameplayCueNotify_Actor</code> assets.</li>
+        <li><strong>Remove Empty GEComponents (<code>GAS-019</code>)</strong>: Removes null or unconfigured no-op <code>UGameplayEffectComponent</code> subobjects from <code>GEComponents</code>.</li>
+      </ul>
+    </section>
+
+    <section id="explorer">
+      <h2>4. GameplayTag &amp; Cue Dependency Explorer</h2>
+      <p>Open <strong>Tab 2: Tag &amp; Cue Explorer</strong> to search any tag or wildcard prefix (e.g. <code>State.Debuff.*</code>, <code>GameplayCue.*</code>). The left pane shows Producer, Consumer, and Cue Handler counts; the right pane lists every referencing GameplayEffect, GameplayAbility, GameplayCueNotify, DataAsset, and DataTable with double-click navigation directly to the asset editor.</p>
+    </section>
+
+    <section id="timeline">
+      <h2>5. Zero-Intrusion Live PIE Debugger &amp; Attribute Provenance Timeline</h2>
+      <p><strong>Tab 3</strong> attaches automatically on <code>PostPIEStarted</code> without modifying your character, ASC, or AttributeSet code. Select any discovered PIE actor to inspect live <strong>Attributes</strong>, <strong>Active GameplayEffects</strong>, <strong>Owned Tags with exact ref counts</strong>, and <strong>Granted Abilities</strong>. Every Attribute Base/Current delta is captured into a ring-buffered <strong>Attribute Provenance Timeline</strong> alongside the active GameplayEffects snapshot and can be exported to JSON or Interactive HTML.</p>
+    </section>
+
+    <section id="cicd">
+      <h2>6. Headless CI/CD Commandlet (GitHub Actions &amp; Jenkins)</h2>
+      <p>Run <code>-run=GASAudit</code> in your CI pipeline to enforce zero-regression GAS quality gates. Supports <code>-Profile=Default|Strict|Multiplayer|TagsAndCues|AbilitiesAndEffects</code>, <code>-Rules=GAS-001,...</code>, <code>-Path=/Game</code>, and <code>-FailOn=Error|Warning|Info|None</code>. Exit codes: <code>0</code> = Pass, <code>1</code> = Threshold Breached, <code>2</code> = Invalid Config/Export Error.</p>
+      <h3>GitHub Actions Example (with SARIF 2.1.0 Code Scanning)</h3>
+<pre>name: GAS Static Audit
+on: [push, pull_request]
+jobs:
+  gas-audit:
+    runs-on: self-hosted-ue5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run GAS Audit Commandlet
+        shell: pwsh
+        run: |
+          &amp; "$env:UE_ROOT/Engine/Binaries/Win64/UnrealEditor-Cmd.exe" `
+            "$PWD/MyGame.uproject" -run=GASAudit -Path=/Game -FailOn=Error `
+            -ExportHtml="$PWD/Saved/GASAudit.html" `
+            -ExportJson="$PWD/Saved/GASAudit.json" `
+            -ExportSarif="$PWD/Saved/GASAudit.sarif" `
+            -unattended -nop4 -nosplash -NullRHI
+      - name: Upload SARIF to GitHub Code Scanning
+        if: always()
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: Saved/GASAudit.sarif</pre>
+      <h3>Jenkins Declarative Pipeline Example</h3>
+<pre>pipeline {
+  agent { label 'ue5-windows' }
+  stages {
+    stage('GAS Static Audit') {
+      steps {
+        bat '''
+          "%UE_ROOT%\\Engine\\Binaries\\Win64\\UnrealEditor-Cmd.exe" ^
+            "%WORKSPACE%\\MyGame.uproject" -run=GASAudit -Path=/Game -FailOn=Error ^
+            -ExportHtml="%WORKSPACE%\\Saved\\GASAudit.html" ^
+            -ExportJson="%WORKSPACE%\\Saved\\GASAudit.json" ^
+            -ExportSarif="%WORKSPACE%\\Saved\\GASAudit.sarif" ^
+            -unattended -nop4 -nosplash -NullRHI
+        '''
+      }
+      post {
+        always { archiveArtifacts artifacts: 'Saved/GASAudit.*' }
+      }
+    }
+  }
+}</pre>
+    </section>
+
+    <section id="ignore">
+      <h2>7. Suppressing Intentional Patterns with <code>.gasinspectorignore</code></h2>
+      <p>Place a <code>.gasinspectorignore</code> file in your project root (alongside your <code>.uproject</code>). Supports wildcards (<code>*</code>, <code>?</code>), comments (<code>#</code>), and rule-scoped patterns (<code>RULE_ID:pattern</code>):</p>
+<pre># Ignore prototype sandbox assets across all rules
+/Game/Sandbox/*
+
+# Ignore C++-only debug tags from GAS-002 (Orphan Tags)
+GAS-002:Debug.*
+
+# Ignore server-only meta attributes from GAS-012 (Replication Audit)
+GAS-012:IncomingDamage</pre>
+    </section>
+
+    <section id="faq">
+      <h2>8. FAQ</h2>
+      <p><strong>Does this plugin ship inside packaged games or affect runtime performance?</strong><br>
+      No. Every module in <code>GASInspectorStudio.uplugin</code> has <code>"Type": "Editor"</code>. Zero runtime binaries, zero tick overhead, and zero changes to your <code>UAbilitySystemComponent</code> or <code>UAttributeSet</code> classes.</p>
+      <p><strong>Does it support UE 5.3+ GameplayEffect Components?</strong><br>
+      Yes. All rules and the Tag Dependency Explorer natively inspect <code>UTargetTagsGameplayEffectComponent</code>, <code>UAssetTagsGameplayEffectComponent</code>, <code>UBlockAbilityTagsGameplayEffectComponent</code>, <code>URemoveOtherGameplayEffectComponent</code>, <code>UImmunityGameplayEffectComponent</code>, <code>UTargetTagRequirementsGameplayEffectComponent</code>, and more across UE 5.4&ndash;5.9.</p>
+      <p><strong>Does it scan World Partition __ExternalActors__ or Engine content?</strong><br>
+      No. <code>/Engine/</code>, <code>/Plugins/</code>, <code>/Script/</code>, and World Partition <code>__ExternalActors__</code>/<code>__ExternalObjects__</code> are automatically excluded.</p>
+    </section>
+  </main>
+</div>
+<script>
+  const ruleSearch = document.getElementById('ruleSearch');
+  const ruleRows = [...document.querySelectorAll('#rulesTable tbody tr')];
+  ruleSearch.addEventListener('input', () => {
+    const q = ruleSearch.value.trim().toLowerCase();
+    ruleRows.forEach(tr => {
+      tr.style.display = (!q || tr.textContent.toLowerCase().includes(q)) ? '' : 'none';
+    });
+  });
+  document.querySelectorAll('a[data-nav]').forEach(a => {
+    a.addEventListener('click', (e) => {
+      e.preventDefault();
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        const y = target.getBoundingClientRect().top + window.scrollY - 16;
+        window.scrollTo({ top: y, behavior: 'smooth' });
+      }
+    });
+  });
+</script>
+</body>
+</html>
